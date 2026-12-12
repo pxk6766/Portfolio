@@ -663,7 +663,7 @@
                 </div>
                 <div class="hero-text">
                     <h1>Pranita Khanal</h1>
-                    <h2>CSE & Maths Junior @ UTArlington</h2>
+                    <h2>CSE & Maths Senior @ UTArlington</h2>
                     <div class="social-links">
                         <a href="mailto:pxk374@gmail.com">Email</a>
                         <a href="https://linkedin.com/in/pranita-khanal" target="_blank">LinkedIn</a>
@@ -680,7 +680,7 @@
             <div class="about-content">
                 <div class="about-text">
                     <h2>About Me</h2>
-                    <p>Hi, I am a CSE Junior at UTA, currently working as an undergrad Physics Lab Technician.</p>
+                    <p>Hi, I am a CSE Senior at UTA, currently working as an undergrad Physics Lab Technician.</p>
                     <p>When I'm not coding, and fixing wires or fuses of some equipments :D, you'll find me writing poems or drawing which soothes out my over sensitive self.</p>
                 </div>
                 <div>
@@ -751,7 +751,7 @@
             <div class="timeline">
                 <div class="timeline-item">
                     <h3>Physics Lab Technician</h3>
-                    <p class="date">Department of Physics, UT Arlington | Jan 2024 - May 2026</p>
+                    <p class="date">Department of Physics, UT Arlington | Jan 2024 - May 2027</p>
                     <ul>
                         <p>• Managing all undergrad Physics lab being an undergrad myself, sounds cool right? Not until I am
                             stuck among multimeters, transformers, and fuses. 
@@ -801,10 +801,11 @@
 
                  <div class="timeline-item">
                         <h3>CyberGuard Lab</h3>
-                            <p class="date">Research Assistant | May 2026</p>
+                            <p class="date">Research Assistant | May 2026 - Present </p>
                     <ul>
-                        <p>• Achieved up to 3.36x inflation in retained visual tokens by designing and implementing the Budget Inflation Attack (BIA), a novel adversarial method exposing a resource-exhaustion vulnerability in adaptive visual token compression for Vision-Language Models, while leaving task accuracy unchanged and evading standard integrity-based detection. </p>
-                        <p>• Benchmarked BIA across POPE, MMB, MME, and TextVQA datasets on the TACC HPC cluster, confirming consistent cost amplification (compute, energy, latency) with task accuracy left essentially unchanged, exposing adaptive token compression as a resource-exhaustion surface. </p>
+                        <p>• Co-developed the Budget Inflation Attack (BIA), which optimizes imperceptible image perturbations so that adaptive visual token pruning in Vision-Language Models (VLMs) retains up to 2.5x more tokens with task accuracy essentially unchanged; \textbf{second author on the resulting paper, submitted to ICLR 2027 (under review). </p>
+                        <p>• Evaluated BIA against multiple adaptive pruning mechanisms (statistical thresholds, learned importance predictors, image-complexity estimators) on POPE, MMBench, MME, and TextVQA using GPU clusters at TACC, showing increased compute, latency, and energy cost.</p>
+                        <p>• Showed that the attack evades integrity-based detection and could raise user charges under usage-based billing, exposing adaptive token pruning as an overlooked resource-exhaustion attack surface; currently started a follow-up project. </p>
                     </ul>
                 </div>
                 
@@ -853,25 +854,19 @@ maintaining clean architectural boundaries.</p>
                     <h3>RAG PDF Chatbot</h3>
                     <p class="project-tech">Python, CSS, HTML,JS | Dec 2025</p>
                     <ul>
-                        <li>Developed full-stack AI chatbot application with FastAPI backend and JavaScript frontend, implementing RAG
-architecture with Pinecone vector database and Google Gemini 2.5 API.</li>
-                        <li>Deployed containerized microservices on Hugging Face Spaces and Vercel, establishing CI/CD pipeline through GitHub
-with automated deployments and environment variable management.</li>
-                        <li>Engineered semantic search system using Sentence Transformers for local embeddings and optimizing API costs while
-maintaining response accuracy.</li>
-                        <li>Designed document processing pipeline handling PDF text extraction, chunking, and vectorization, with storage strategy
-supporting unlimited concurrent users within free tier limits.</li>
-                    </ul>
+                        <li>Built a full-stack retrieval-augmented generation (RAG) app with a FastAPI REST backend (/upload, /ask) and a vanilla JavaScript frontend, where users upload a PDF and ask questions answered from its content by Gemini 2.5 Flash.</li>
+<li>Built the ingestion pipeline: PyPDF2 text extraction, 1,000-character chunks with 200-character overlap, and local embeddings (Sentence Transformers all-MiniLM-L6-v2, 384 dimensions) stored in a Pinecone serverless index in batches of 100.</li>
+<li>Implemented retrieval by embedding each question, pulling the top 3 chunks by cosine similarity, and grounding the Gemini prompt in them; local embeddings avoided paid embedding API costs.</li>
+<li>Containerized the backend with Docker on Hugging Face Spaces and deployed the frontend on Vercel with GitHub auto-deploy; added retry with backoff to handle Pinecone cold starts.</li>
                 </div>
 
                 <div class="project-card">
                     <h3>Image Classification</h3>
                     <p class="project-tech">Python | April 2026</p>
                     <ul>
-                        <li>Designed and trained a custom CNN on the Imagenette dataset using PyTorch Lightning, with early stopping to prevent overfitting.</li>
-                        <li>Improved model generalization by integrating data augmentation and dropout, with a side-by-side comparison of regularized vs. unregularized performance.</li>
-                        <li>Implemented transfer learning by fine-tuning an Imagenette-pretrained model on CIFAR-10, demonstrating faster convergence and higher accuracy compared to training from scratch.</li>
-                    </ul>
+                        <li>Designed a 3-block CNN (Conv, BatchNorm, ReLU, MaxPool; 16.9M parameters) in PyTorch Lightning and trained it on Imagenette (10 classes, 9,469 training images) with Adam, learning-rate scheduling, and early stopping, reaching a 65.3% test accuracy baseline.</li>
+<li>Raised test accuracy to 78.2% (+12.9 points)using data augmentation (random crop, horizontal flip, color jitter) and dropout, and compared regularized and unregularized training curves.</li>
+<li>Ran a transfer learning experiment on CIFAR-10, comparing an Imagenette-pretrained model fine-tuned on CIFAR-10 (71.9%) against training from scratch (76.1%). The scratch model won, likely because features learned on Imagenette transferred poorly to upscaled 32×32 images.</li>
                 </div>
 
                 <div class="project-card">
@@ -888,14 +883,10 @@ supporting unlimited concurrent users within free tier limits.</li>
                     <h3>Fire Prediction System</h3>
                     <p class="project-tech">Python | Dec 2025</p>
                     <ul>
-                        <li>Implemented Random Forest machine learning algorithm using Python and scikit-learn to predict wildfire occurrence
-from weather condition data.</li>
-                        <li>Processed and merged multiple weather datasets using pandas, performing data cleaning, feature selection, and regional
-comparative analysis.</li>
-                        <li>Created data visualizations with matplotlib including feature importance charts and weather pattern distributions for
-stakeholder communication.</li>
-                        <li>Developed interactive prediction interface allowing users to input weather parameters and receive real-time fire risk
-assessments.</li>
+                        <li>Merged and cleaned weather datasets from two Algerian regions (Bejaia and Sidi Bel-Abbes, 244 records) with pandas, labeling each day fire or no-fire.</li>
+<li>Trained a Random Forest classifier (100 trees) on temperature, humidity, wind speed, and rainfall with a stratified 70/30 split, reaching 83.8% test accuracy and 90% recall on fire days (F1 of 0.86).</li>
+<li>Used feature importance to identify rainfall (41%) and temperature (30%) as the strongest predictors, and visualized fire vs. no-fire distributions and regional differences with matplotlib.</li>
+<li>Built a command-line tool that takes weather inputs and returns a fire-risk prediction with a confidence score.</li>
                     </ul>
                 </div>
 
@@ -936,7 +927,7 @@ management with comprehensive regression testing.</li>
                 
             </div>
             <div style="text-align: center; margin-top: 3rem;">
-                <a href="Pranitaresume.pdf" class="resume-btn" target="_blank" rel="noopener noreferrer">View Full Resume</a>
+                <a href="Pranita_resume.pdf" class="resume-btn" target="_blank" rel="noopener noreferrer">View Full Resume</a>
             </div>
         </div>
     </section>
