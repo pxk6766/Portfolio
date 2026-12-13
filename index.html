@@ -349,6 +349,52 @@
             color: var(--text-dark);
             font-weight: 600;
         }
+        
+/* Project title and action button layout */
+.project-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.project-heading h3 {
+    margin-bottom: 0;
+    flex: 1;
+}
+
+/* Project action buttons */
+.project-btn {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 0.45rem 0.9rem;
+    background: linear-gradient(135deg, #D88A9A, #B87FB8);
+    color: black;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: "Playfair Display", serif;
+    white-space: nowrap;
+    border: 1px solid var(--rose-blush);
+    box-shadow: 0 3px 10px rgba(184, 127, 184, 0.25);
+    transition: all 0.3s ease;
+}
+
+.project-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #C67788, #A665A6);
+    box-shadow: 0 5px 15px rgba(184, 127, 184, 0.4);
+}
+
+/* Stack title and button on smaller screens */
+@media (max-width: 480px) {
+    .project-heading {
+        flex-wrap: wrap;
+    }
+}
+
 
         .project-tech {
             color: var(--text-light);
@@ -868,17 +914,35 @@ maintaining clean architectural boundaries.</p>
         <div class="container">
             <h2 class="section-title">Projects</h2>
             <div class="projects-grid">
-                <div class="project-card">
-    <h3>MARS: Maverick Aerial and Rover Systems</h3>
+                
+<div class="project-card">
+    <div class="project-heading">
+        <h3>MARS: Maverick Aerial and Rover Systems</h3>
+        <a href="MARS_Architecture.png"
+           class="project-btn"
+           target="_blank"
+           rel="noopener noreferrer">
+            View Architecture
+        </a>
+    </div>
     <p class="project-tech">ROS 2, ArduPilot, MAVLink/MAVROS, Gazebo, YOLO, OpenCV | Aug 2026 - May 2027</p>
     <ul>
-        <li>Developing an autonomous UAV–UGV search-and-rescue system with a 12-member team, in which a tracked Jaguar V4 ground rover acts as a mobile ground control station and launch/recovery platform for a Tarot 680 Pro hexacopter.</li>
+        <li>Developing an autonomous UAV–UGV search-and-rescue system in which a tracked Jaguar V4 ground rover acts as a mobile ground control station and launch/recovery platform for a Tarot 680 Pro hexacopter.</li>
         <li>Designing a UGV-led mission architecture over ROS 2: the rover navigates to search stations and assigns waypoint search grids to the UAV, which executes them through ArduPilot via MAVROS/MAVLink, validated in Gazebo and ArduPilot SITL simulation before hardware deployment.</li>
         <li>Building a computer vision pipeline for YOLO-based aerial person detection, multi-frame tracking, and GPS geolocation, plus AprilTag-based precision landing on the moving rover.</li>
     </ul>
 </div>
-                <div class="project-card">
-                    <h3>RAG PDF Chatbot</h3>
+                
+<div class="project-card">
+    <div class="project-heading">
+        <h3>RAG PDF Chatbot</h3>
+        <a href="https://pdf-chatbot-frontend-steel.vercel.app/"
+           class="project-btn"
+           target="_blank"
+           rel="noopener noreferrer">
+            Live Demo
+        </a>
+    </div>
                     <p class="project-tech">Python, CSS, HTML,JS | Dec 2025</p>
                     <ul>
                         <li>Built a full-stack retrieval-augmented generation (RAG) app with a FastAPI REST backend (/upload, /ask) and a vanilla JavaScript frontend, where users upload a PDF and ask questions answered from its content by Gemini 2.5 Flash.</li>
